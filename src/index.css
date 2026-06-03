@@ -1,0 +1,390 @@
+/* ============================================================
+   index.css - Altın Madencisi oyunu stilleri
+   Mobil öncelikli, duyarlı (responsive) tasarım.
+   Capacitor ile native uygulamaya dönüştürmeye uygun.
+   ============================================================ */
+
+/* === CSS Değişkenleri === */
+:root {
+  --color-bg: #2c1810;
+  --color-hud-bg: rgba(0, 0, 0, 0.7);
+  --color-gold: #ffd700;
+  --color-gold-bright: #fff176;
+  --color-text: #ffffff;
+  --color-text-dim: #bdbdbd;
+  --color-danger: #ff5252;
+  --color-success: #69f0ae;
+  --color-btn-primary: #ff9800;
+  --color-btn-primary-hover: #f57c00;
+  --color-btn-restart: #4caf50;
+  --color-btn-restart-hover: #388e3c;
+  --font-main: 'Segoe UI', Arial, sans-serif;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* === Sıfırlama ve Temel === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Mobilde kaydırma ve zoom engelleme */
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-overscroll-behavior: none;
+  overscroll-behavior: none;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Uygulama Konteyneri === */
+.app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  /* Maksimum genişlik sınırı - tablet ve masaüstü için */
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+/* === HUD (Üst Bilgi Paneli) === */
+.hud {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  padding-top: calc(8px + var(--safe-area-top));
+  background: var(--color-hud-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+}
+
+.hud-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-dim);
+  font-weight: 600;
+}
+
+.hud-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.hud-score {
+  color: var(--color-gold);
+}
+
+.hud-time {
+  transition: color 0.3s;
+}
+
+.hud-time.time-warning {
+  color: #ff9800;
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+.hud-time.time-critical {
+  color: var(--color-danger);
+  animation: pulse 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+/* === Oyun Alanı === */
+.game-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  /* Canvas'ın container'ı */
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* === Overlay Ekranı (Başlangıç, Oyun Bitti, Bölüm Tamamlandı) === */
+.overlay-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.overlay-content {
+  width: 100%;
+  max-width: 340px;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* === Ekran İçerik Kartı === */
+.screen {
+  background: linear-gradient(145deg, #4e342e, #3e2723);
+  border: 2px solid #6d4c41;
+  border-radius: 20px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.game-icon {
+  font-size: 56px;
+  margin-bottom: 10px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.game-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--color-gold);
+  margin-bottom: 6px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.game-subtitle {
+  font-size: 14px;
+  color: var(--color-text-dim);
+  margin-bottom: 24px;
+}
+
+.screen-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--color-text);
+  margin-bottom: 16px;
+}
+
+.screen-stats {
+  margin-bottom: 24px;
+}
+
+.screen-stats p {
+  font-size: 16px;
+  margin: 6px 0;
+  color: var(--color-text-dim);
+}
+
+.stat-label {
+  color: var(--color-text-dim);
+}
+
+.stat-value {
+  color: var(--color-gold);
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* === Talimatlar === */
+.game-instructions {
+  margin-top: 20px;
+  text-align: left;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+}
+
+.game-instructions p {
+  font-size: 13px;
+  color: var(--color-text-dim);
+  margin: 4px 0;
+  line-height: 1.4;
+}
+
+/* === Butonlar === */
+.btn {
+  display: inline-block;
+  padding: 14px 40px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+  font-family: var(--font-main);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-start {
+  background: linear-gradient(135deg, var(--color-btn-primary), #ff6f00);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+}
+
+.btn-start:hover {
+  background: linear-gradient(135deg, var(--color-btn-primary-hover), #e65100);
+  box-shadow: 0 6px 20px rgba(255, 152, 0, 0.5);
+}
+
+.btn-restart {
+  background: linear-gradient(135deg, var(--color-btn-restart), #2e7d32);
+  color: white;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+.btn-restart:hover {
+  background: linear-gradient(135deg, var(--color-btn-restart-hover), #1b5e20);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+}
+
+.btn-next {
+  background: linear-gradient(135deg, #2196f3, #1565c0);
+  color: white;
+  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+}
+
+.btn-next:hover {
+  background: linear-gradient(135deg, #1976d2, #0d47a1);
+  box-shadow: 0 6px 20px rgba(33, 150, 243, 0.5);
+}
+
+/* === Mobil uyumlu görünüm (küçük ekranlar) === */
+@media (max-width: 360px) {
+  .hud-value {
+    font-size: 16px;
+  }
+
+  .hud-label {
+    font-size: 9px;
+  }
+
+  .screen {
+    padding: 20px 16px;
+  }
+
+  .game-title {
+    font-size: 24px;
+  }
+
+  .btn {
+    padding: 12px 30px;
+    font-size: 16px;
+  }
+}
+
+/* === Masaüstü görünüm === */
+@media (min-width: 768px) {
+  .app-container {
+    border-left: 1px solid #4e342e;
+    border-right: 1px solid #4e342e;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* === Yatay (landscape) mod uyarısı === */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app-container::after {
+    content: 'Lütfen telefonu dikey tutun';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: var(--color-gold);
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 200;
+    pointer-events: none;
+  }
+}
