@@ -1,0 +1,19 @@
+# Netlify yapılandırması
+# https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA yönlendirmesi - tüm rotalar index.html'e
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Güvenlik başlıkları
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
